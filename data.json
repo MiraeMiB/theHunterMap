@@ -81,14 +81,14 @@
       "grade": "7",
       "rating": "223",
       "solo": false,
-      "shot": true
+      "shot": false
      },
      {
       "sp": "Red Deer",
       "grade": "5",
       "rating": "148",
       "solo": false,
-      "shot": true
+      "shot": false
      }
     ],
     "type": "diamant"
@@ -231,8 +231,8 @@
    },
    {
     "id": "1794868606184",
-    "x": 0.3764459172450671,
-    "y": 0.49271353811779545,
+    "x": 0.4827576192313259,
+    "y": 0.727280423799898,
     "title": "Nové stádo",
     "note": "",
     "animals": [
