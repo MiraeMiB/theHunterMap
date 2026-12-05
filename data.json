@@ -2518,10 +2518,10 @@
     "note": "",
     "animals": [
      {
-      "sp": "Roe Deer",
+      "sp": "Red Deer",
       "grade": "",
       "rating": "",
-      "solo": false,
+      "solo": true,
       "shot": false
      }
     ]
