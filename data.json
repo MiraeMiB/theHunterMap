@@ -1156,21 +1156,21 @@
      {
       "sp": "Red Deer",
       "grade": "7",
-      "rating": "214",
+      "rating": "",
       "solo": false,
-      "shot": true
+      "shot": false
      },
      {
       "sp": "Red Deer",
       "grade": "4",
-      "rating": "215",
+      "rating": "",
       "solo": false,
-      "shot": true
+      "shot": false
      },
      {
       "sp": "Red Deer",
       "grade": "4",
-      "rating": "149",
+      "rating": "",
       "solo": false,
       "shot": false
      },
