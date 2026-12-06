@@ -2589,7 +2589,7 @@
       "sp": "Tahr",
       "grade": "",
       "rating": "",
-      "solo": true,
+      "solo": false,
       "shot": false
      }
     ]
