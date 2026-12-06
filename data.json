@@ -2654,10 +2654,10 @@
     "note": "",
     "animals": [
      {
-      "sp": "Feral Goat",
+      "sp": "Tahr",
       "grade": "",
       "rating": "",
-      "solo": false,
+      "solo": true,
       "shot": false
      }
     ]
