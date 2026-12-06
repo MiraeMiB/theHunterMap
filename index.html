@@ -229,6 +229,17 @@ vp.addEventListener("pointerdown",e=>{moved=false;if(e.target.closest("#zm"))ret
 window.addEventListener("pointermove",e=>{if(lpt&&Math.abs(e.clientX-lp0.x)+Math.abs(e.clientY-lp0.y)>6){clearTimeout(lpt);lpt=null}if(pd){if(Math.abs(e.clientX-pd.x)+Math.abs(e.clientY-pd.y)>5)moved=true;if(moved){const h=herds.find(q=>q.id===pd.id),r=vp.getBoundingClientRect();if(h){h.x=Math.min(1,Math.max(0,(e.clientX-r.left-tx)/s/W));h.y=Math.min(1,Math.max(0,(e.clientY-r.top-ty)/s/H));renderPins()}}return}if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5)moved=true;if(moved){tx=drag.tx+dx;ty=drag.ty+dy;apply()}});
 window.addEventListener("pointerup",()=>{clearTimeout(lpt);lpt=null;if(pd&&moved&&herds.find(q=>q.id===pd.id)){pend={id:pd.id,x:pd.ox,y:pd.oy};$("mv").style.display="flex"}pd=null;drag=null});
 vp.addEventListener("contextmenu",e=>{if(e.target.closest(".pin"))e.preventDefault()});
+let lastTap={t:0,id:"",k:""};
+vp.addEventListener("click",e=>{
+ if(moved)return;
+ const ln=e.target.closest(".lbl>div[data-k]"),p=e.target.closest(".pin");
+ if(!ln||!p){lastTap.t=0;return}
+ const now=Date.now(),id=p.dataset.id,k=ln.dataset.k;
+ if(now-lastTap.t<450&&lastTap.id===id&&lastTap.k===k){
+  lastTap.t=0;const h=herds.find(z=>z.id===id),a=h&&h.animals[+k];
+  if(a){a.shot=!a.shot;try{navigator.vibrate&&navigator.vibrate(30)}catch(x){}save();renderPins();renderList();if(sel===id)renderEd()}
+ }else lastTap={t:now,id,k};
+},true);
 vp.addEventListener("click",e=>{
  if(moved){moved=false;return}
  if(e.target.closest("#zm"))return;
