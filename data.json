@@ -3087,6 +3087,23 @@
       "shot": false
      }
     ]
+   },
+   {
+    "id": "1796596075708",
+    "x": 0.293643913021462,
+    "y": 0.566552109883581,
+    "type": "stado",
+    "title": "Nové stádo",
+    "note": "",
+    "animals": [
+     {
+      "sp": "Feral Goat",
+      "grade": "",
+      "rating": "",
+      "solo": false,
+      "shot": false
+     }
+    ]
    }
   ],
   "emerald": [
