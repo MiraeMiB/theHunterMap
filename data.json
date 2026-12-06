@@ -3005,6 +3005,12 @@
       "rating": "",
       "solo": true,
       "shot": false
+     },
+     {
+      "sp": "Mallard",
+      "grade": "",
+      "rating": "",
+      "solo": false
      }
     ]
    }
