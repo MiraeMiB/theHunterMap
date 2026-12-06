@@ -2571,7 +2571,7 @@
      {
       "sp": "Tahr",
       "grade": "7-11",
-      "rating": "7-11",
+      "rating": "",
       "solo": false,
       "shot": false
      }
@@ -2587,7 +2587,7 @@
     "animals": [
      {
       "sp": "Tahr",
-      "grade": "",
+      "grade": "7-11",
       "rating": "7-11",
       "solo": false,
       "shot": false
