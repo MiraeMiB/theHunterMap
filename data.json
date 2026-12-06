@@ -2564,14 +2564,14 @@
     "id": "1796573993238",
     "x": 0.37414452619083716,
     "y": 0.2165224368397269,
-    "type": "stado",
+    "type": "otaznik",
     "title": "Nové stádo",
     "note": "",
     "animals": [
      {
       "sp": "Tahr",
       "grade": "",
-      "rating": "?",
+      "rating": "",
       "solo": true,
       "shot": false
      }
