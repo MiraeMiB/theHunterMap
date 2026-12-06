@@ -2912,7 +2912,7 @@
       "sp": "Tahr",
       "grade": "",
       "rating": "",
-      "solo": false,
+      "solo": true,
       "shot": false
      }
     ]
