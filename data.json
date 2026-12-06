@@ -12,14 +12,14 @@
       "sp": "Red Deer",
       "grade": "8",
       "rating": "231",
-      "shot": false
+      "shot": true
      },
      {
       "sp": "Red Deer",
       "grade": "6",
       "rating": "196",
       "solo": false,
-      "shot": false
+      "shot": true
      },
      {
       "sp": "Red Deer",
