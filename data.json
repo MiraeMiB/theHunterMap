@@ -1153,8 +1153,8 @@
    },
    {
     "id": "1794949914758",
-    "x": 0.5970596226667098,
-    "y": 0.8431385662914006,
+    "x": 0.571162184914725,
+    "y": 0.8475547580692623,
     "type": "diamant",
     "title": "6",
     "note": "",
@@ -1171,21 +1171,21 @@
       "grade": "7",
       "rating": "",
       "solo": false,
-      "shot": true
+      "shot": false
      },
      {
       "sp": "Red Deer",
       "grade": "4",
       "rating": "",
       "solo": false,
-      "shot": true
+      "shot": false
      },
      {
       "sp": "Red Deer",
       "grade": "5",
       "rating": "",
       "solo": false,
-      "shot": true
+      "shot": false
      }
     ]
    },
