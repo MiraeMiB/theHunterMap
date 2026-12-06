@@ -3077,12 +3077,12 @@
     "y": 0.6215272074835807,
     "type": "stado",
     "title": "Nové stádo",
-    "note": "",
+    "note": "6 male",
     "animals": [
      {
       "sp": "Tahr",
       "grade": "",
-      "rating": "",
+      "rating": "4-7",
       "solo": false,
       "shot": false
      }
