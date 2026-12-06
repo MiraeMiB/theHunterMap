@@ -117,7 +117,7 @@
       "grade": "4",
       "rating": "139",
       "solo": false,
-      "shot": true
+      "shot": false
      }
     ],
     "type": "diamant"
