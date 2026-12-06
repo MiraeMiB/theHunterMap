@@ -3132,8 +3132,8 @@
     "animals": [
      {
       "sp": "Tahr",
-      "grade": "",
-      "rating": "4-7",
+      "grade": "4-7",
+      "rating": "",
       "solo": false,
       "shot": false
      }
