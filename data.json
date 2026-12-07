@@ -3187,6 +3187,12 @@
       "rating": "7-11",
       "solo": false,
       "shot": false
+     },
+     {
+      "sp": "Tahr",
+      "grade": "",
+      "rating": "",
+      "solo": true
      }
     ]
    }
