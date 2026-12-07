@@ -2153,7 +2153,7 @@
       "grade": "4",
       "rating": "118",
       "solo": false,
-      "shot": true
+      "shot": false
      }
     ]
    },
