@@ -2878,12 +2878,12 @@
     "y": 0.5686228610612191,
     "type": "stado",
     "title": "Nové stádo",
-    "note": "79",
+    "note": "3-79",
     "animals": [
      {
       "sp": "Tahr",
       "grade": "4-7",
-      "rating": "4-7",
+      "rating": "",
       "solo": true,
       "shot": false
      }
