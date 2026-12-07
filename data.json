@@ -3184,14 +3184,14 @@
      {
       "sp": "Tahr",
       "grade": "7-11",
-      "rating": "7-11",
+      "rating": "",
       "solo": false,
       "shot": false
      },
      {
       "sp": "Tahr",
       "grade": "7-11",
-      "rating": "7-11",
+      "rating": "",
       "solo": true
      }
     ]
