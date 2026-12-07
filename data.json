@@ -3111,12 +3111,12 @@
     "y": 0.23320735703652848,
     "type": "stado",
     "title": "Nové stádo",
-    "note": "",
+    "note": "4",
     "animals": [
      {
       "sp": "Tahr",
       "grade": "7-11",
-      "rating": "7-11",
+      "rating": "",
       "solo": true,
       "shot": false
      }
