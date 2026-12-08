@@ -1186,7 +1186,7 @@
       "grade": "5",
       "rating": "",
       "solo": false,
-      "shot": true
+      "shot": false
      }
     ]
    },
