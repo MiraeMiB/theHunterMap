@@ -2146,14 +2146,14 @@
       "grade": "6",
       "rating": "",
       "solo": false,
-      "shot": true
+      "shot": false
      },
      {
       "sp": "Red Deer",
       "grade": "4",
       "rating": "",
       "solo": false,
-      "shot": true
+      "shot": false
      }
     ]
    },
