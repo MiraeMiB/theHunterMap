@@ -3226,7 +3226,7 @@
     "y": 0.5662192140517315,
     "type": "stado",
     "title": "Nové stádo",
-    "note": "",
+    "note": "5ks\n1ks 4-78",
     "animals": [
      {
       "sp": "Tahr",
@@ -3239,7 +3239,7 @@
       "sp": "Tahr",
       "grade": "7-11",
       "rating": "",
-      "solo": false
+      "solo": true
      }
     ]
    }
