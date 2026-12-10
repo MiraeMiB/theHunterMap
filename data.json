@@ -4516,7 +4516,7 @@
    }
   },
   "emerald": {
-   "sel": "Red Fox",
+   "sel": "SW Crocodile",
    "s": {
     "Fallow Deer": {
      "k": 0,
@@ -4528,6 +4528,15 @@
      "h": []
     },
     "Red Fox": {
+     "k": 0,
+     "d": 0,
+     "r": 0,
+     "s": 0,
+     "g": 0,
+     "l": 0,
+     "h": []
+    },
+    "SW Crocodile": {
      "k": 0,
      "d": 0,
      "r": 0,
