@@ -88,14 +88,14 @@
       "grade": "7",
       "rating": "",
       "solo": false,
-      "shot": true
+      "shot": false
      },
      {
       "sp": "Red Deer",
       "grade": "5",
       "rating": "",
       "solo": false,
-      "shot": true
+      "shot": false
      }
     ],
     "type": "diamant"
@@ -118,7 +118,7 @@
       "grade": "4",
       "rating": "",
       "solo": false,
-      "shot": true
+      "shot": false
      }
     ],
     "type": "diamant"
