@@ -4484,5 +4484,30 @@
     ]
    }
   ]
+ },
+ "counters": {
+  "hirschfelden": {
+   "sel": "Red Deer",
+   "s": {
+    "Ring-Necked Pheasant": {
+     "k": 0,
+     "d": 0,
+     "r": 0,
+     "s": 0,
+     "g": 0,
+     "l": 0,
+     "h": []
+    },
+    "Red Deer": {
+     "k": 0,
+     "d": 0,
+     "r": 0,
+     "s": 0,
+     "g": 0,
+     "l": 0,
+     "h": []
+    }
+   }
+  }
  }
 }
