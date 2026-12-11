@@ -1795,6 +1795,18 @@
       "rating": "180",
       "solo": true,
       "shot": false
+     },
+     {
+      "sp": "Red Deer",
+      "grade": "",
+      "rating": "",
+      "solo": false
+     },
+     {
+      "sp": "Red Deer",
+      "grade": "",
+      "rating": "",
+      "solo": false
      }
     ]
    },
