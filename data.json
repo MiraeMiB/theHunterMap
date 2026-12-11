@@ -2559,7 +2559,7 @@
       "grade": "6",
       "rating": "",
       "solo": false,
-      "shot": false
+      "shot": true
      }
     ]
    },
