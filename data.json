@@ -1185,10 +1185,10 @@
      },
      {
       "sp": "Red Deer",
-      "grade": "4",
-      "rating": "",
+      "grade": "7",
+      "rating": "piebald",
       "solo": false,
-      "shot": true
+      "shot": false
      },
      {
       "sp": "Red Deer",
