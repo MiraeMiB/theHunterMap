@@ -2556,10 +2556,10 @@
      },
      {
       "sp": "Red Deer",
-      "grade": "4",
-      "rating": "130",
+      "grade": "6",
+      "rating": "",
       "solo": false,
-      "shot": true
+      "shot": false
      }
     ]
    },
