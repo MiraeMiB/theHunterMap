@@ -2624,8 +2624,8 @@
      {
       "sp": "Red Deer",
       "grade": "8",
-      "rating": "",
-      "solo": false,
+      "rating": "282",
+      "solo": true,
       "shot": false
      }
     ]
