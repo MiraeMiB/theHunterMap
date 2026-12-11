@@ -1660,12 +1660,6 @@
      },
      {
       "sp": "Red Deer",
-      "grade": "7",
-      "rating": "188",
-      "solo": true
-     },
-     {
-      "sp": "Red Deer",
       "grade": "4",
       "rating": "140",
       "solo": false
@@ -1678,9 +1672,9 @@
      },
      {
       "sp": "Red Deer",
-      "grade": "",
-      "rating": "",
-      "solo": false
+      "grade": "7",
+      "rating": "188",
+      "solo": true
      }
     ]
    },
