@@ -1804,9 +1804,9 @@
      },
      {
       "sp": "Red Deer",
-      "grade": "",
-      "rating": "",
-      "solo": false
+      "grade": "5",
+      "rating": "180",
+      "solo": true
      }
     ]
    },
