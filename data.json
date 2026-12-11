@@ -1675,6 +1675,12 @@
       "grade": "5",
       "rating": "141",
       "solo": true
+     },
+     {
+      "sp": "Canada Goose",
+      "grade": "",
+      "rating": "",
+      "solo": false
      }
     ]
    },
