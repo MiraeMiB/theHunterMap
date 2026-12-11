@@ -1271,6 +1271,12 @@
       "sp": "Red Deer",
       "grade": "4",
       "rating": "137",
+      "solo": true
+     },
+     {
+      "sp": "Canada Goose",
+      "grade": "",
+      "rating": "",
       "solo": false
      }
     ]
