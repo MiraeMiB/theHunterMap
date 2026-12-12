@@ -1185,10 +1185,10 @@
      },
      {
       "sp": "Red Deer",
-      "grade": "5",
+      "grade": "7",
       "rating": "",
       "solo": false,
-      "shot": true
+      "shot": false
      }
     ]
    },
