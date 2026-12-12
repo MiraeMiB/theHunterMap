@@ -2620,7 +2620,7 @@
       "grade": "8",
       "rating": "282",
       "solo": true,
-      "shot": false
+      "shot": true
      }
     ]
    }
