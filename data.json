@@ -146,13 +146,13 @@
       "sp": "Red Deer",
       "grade": "8",
       "rating": "",
-      "shot": false
+      "shot": true
      },
      {
       "sp": "Red Deer",
       "grade": "8",
       "rating": "",
-      "shot": false
+      "shot": true
      }
     ],
     "type": "diamant"
