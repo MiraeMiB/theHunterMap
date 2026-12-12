@@ -225,6 +225,18 @@ body.nonames .lbl{display:none}
 #gc .i:hover,#gc .i:focus{border-color:var(--b);color:var(--b)}
 #gc .tip{display:none;position:absolute;left:50%;bottom:21px;transform:translateX(-50%);width:210px;background:#0f1012;border:1px solid var(--b);border-radius:8px;padding:7px 9px;color:#e6e6e0;font:12px/1.35 system-ui,sans-serif;font-style:normal;font-weight:400;text-align:left;box-shadow:0 6px 16px rgba(0,0,0,.6);z-index:20}
 #gc .i:hover .tip,#gc .i:focus .tip{display:block}
+#gc .gbig{flex-direction:column;align-items:stretch;gap:8px}
+#gc .gtop{display:flex;align-items:center;gap:10px}
+#gc .gadd{display:flex;align-items:center;gap:8px}
+#gc .gin{flex:1;position:relative}
+#gc .gaddin{width:100%;box-sizing:border-box;height:30px;border:1px solid #5a5d64;border-radius:8px;background:#0f1012;color:#fff;font-size:15px;font-weight:700;padding:0 46px 0 10px;box-shadow:inset 0 2px 4px rgba(0,0,0,.6);user-select:text;-moz-appearance:textfield;appearance:textfield}
+#gc .gaddin::placeholder{color:#6f7178;font-weight:400}
+#gc .gaddin::-webkit-inner-spin-button,#gc .gaddin::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+#gc .gaddin:focus{outline:none;border-color:var(--b)}
+#gc .gaddin.bad{border-color:#e5484d;animation:gshake .25s}
+@keyframes gshake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+#gc .gin small{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:#7d7f86;font-size:12px;pointer-events:none}
+#gc .gaddb{width:34px;height:30px;line-height:29px;font-size:18px;flex:none}
 </style></head><body>
 <nav id="tabs"><div id="tl"></div><div id="tools"><button id="gb">GitHub sync</button><button id="bk">Záloha</button></div></nav>
 <div id="app">
@@ -487,20 +499,25 @@ function gcEdit(el){const f=el.dataset.ed,c=cs(curSp()),inp=document.createEleme
  inp.onblur=()=>done(true);inp.onkeydown=e=>{if(e.key==="Enter")done(true);else if(e.key==="Escape")done(false)}}
 function renderCounter(){
  const L=ANI[cur]||[];if(!L.length){$("gc").innerHTML="";return}
+ const keep=$("gadd")?$("gadd").value:"";
  const n=curSp(),c=cs(n),row=L.find(r=>r[0]===n),m=cm();
  const tip=t=>`<span class="i" tabindex="0">i<span class="tip">${t}</span></span>`;
  const mc=(ic,t,f,col)=>`<div class="mc"><div class="gic">${ic}</div><div class="t">${t}</div><div class="v2" style="color:${col}" data-ed="${f}">${c[f]}</div><div class="r"><div class="gcb pm sm" data-op="${f}-">−</div><div class="gcb or pm sm" data-op="${f}+">+</div></div></div>`;
  const list=gcOpen?`<div class="gcl">${L.map(r=>`<div class="gli ${r[0]===n?"s":""}" data-sp="${esc(r[0])}"><span class="sqq" style="background:${COLOR(r[0])}"></span>${r[2]?`<img src="${GO}" alt="">`:'<span class="nogo"></span>'}${esc(r[0])}<span class="k">${(m.s[r[0]]||{k:0}).k}</span></div>`).join("")}</div>`:"";
  $("gc").innerHTML=`<div class="gcw"><div class="tag">GREAT ONE COUNTER</div><div class="gcbx">
  <div class="gsel"><div class="emb"><img src="${GO}" alt=""></div><div class="sn"><b>${esc(n)}</b><span>${row&&row[2]?`<img src="${GO}" alt="">`:""}<span class="gc"><span class="gcnum" data-ed="g">${c.g}</span> Great Ones</span></span></div><div class="gcb gdd" data-op="list">Druh ▾</div></div>${list}
- <div class="gbig"><div class="glb">${GC_KILL}Kills${tip("Počet zabitých zvierat tohto druhu. Číslo sa dá prepísať kliknutím naň.")}</div><div class="gnum" data-ed="k">${c.k}</div><div class="gstp"><div class="gcb or pm" data-op="k+">+</div><div class="gcb pm sm" data-op="k-">−</div></div></div>
+ <div class="gbig"><div class="gtop"><div class="glb">${GC_KILL}Kills${tip("Počet zabitých zvierat tohto druhu. Číslo sa dá prepísať kliknutím naň. Pole „Počet dnes“ s malým plusom pripočíta viac kills naraz.")}</div><div class="gnum" data-ed="k">${c.k}</div><div class="gstp"><div class="gcb or pm" data-op="k+">+</div><div class="gcb pm sm" data-op="k-">−</div></div></div><div class="gadd"><div class="gin"><input type="number" min="1" inputmode="numeric" id="gadd" class="gaddin" placeholder="Počet dnes" aria-label="Počet kills dnes"><small>kills</small></div><div class="gcb or gaddb" data-op="addn">+</div></div></div>
  <div class="gmini">${mc(`<img src="${GC_DIA}" alt="">`,"Diamond","d","#9fe9ff")}${mc(GC_STAR,"Rare","r","#c88bff")}${mc(`<img src="${GC_SUP}" alt="">`,"Super rare","s","#be6bff")}</div>
  <div class="gogo"><img src="${GO}" alt=""><div class="t">Great One${tip("Plus pridá Great One a jeden Kill a vynuluje „Od posledného Great One“. Malé mínus to vráti späť.")}</div><div class="gb"><div class="gcb gold gbp" data-op="g+">+</div><div class="gbm" data-op="g-">−</div></div></div>
  <div class="glast"><div class="glb">Od posledného Great One${tip("Počet kills od posledného Great One. Číslo sa dá prepísať kliknutím naň.")}</div><span class="gnum2" data-ed="l">${c.l}</span></div>
- </div></div>`}
+ </div></div>`;if(keep)$("gadd").value=keep}
+function gcAdd(){const inp=$("gadd"),v=Math.floor(+inp.value);
+ if(!(v>0)){inp.classList.remove("bad");void inp.offsetWidth;inp.classList.add("bad");inp.focus();return}
+ const c=cs(curSp()),a=Math.min(v,1000000);c.k+=a;c.l+=a;inp.value="";saveC();renderCounter();$("gadd").focus()}
+$("gc").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="gadd"){e.preventDefault();gcAdd()}});
 $("gc").onclick=e=>{
  const ed=e.target.closest("[data-ed]");if(ed){gcEdit(ed);return}
- const op=e.target.closest("[data-op]");if(op){const o=op.dataset.op;if(o==="list"){gcOpen=!gcOpen;renderCounter()}else gcOp(o);return}
+ const op=e.target.closest("[data-op]");if(op){const o=op.dataset.op;if(o==="addn"){gcAdd();return}if(o==="list"){gcOpen=!gcOpen;renderCounter()}else gcOp(o);return}
  const sp=e.target.closest("[data-sp]");if(sp){cm().sel=sp.dataset.sp;gcOpen=false;saveC();renderCounter()}};
 $("spd").ontoggle=()=>$("sp").classList.toggle("shut",!$("spd").open);
 if(matchMedia("(max-width:700px)").matches){$("spd").open=false;$("sp").classList.add("shut")}
