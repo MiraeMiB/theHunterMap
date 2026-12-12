@@ -170,6 +170,12 @@
       "rating": "200",
       "solo": true,
       "shot": false
+     },
+     {
+      "sp": "Red Deer",
+      "grade": "4",
+      "rating": "107",
+      "solo": true
      }
     ]
    },
