@@ -237,6 +237,18 @@ body.nonames .lbl{display:none}
 @keyframes gshake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
 #gc .gin small{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:#7d7f86;font-size:12px;pointer-events:none}
 #gc .gaddb{width:34px;height:30px;line-height:29px;font-size:18px;flex:none}
+#gc .glog{border:2px solid #e6c200;border-radius:12px;background:rgba(230,194,0,.05);padding:8px;display:flex;flex-direction:column;gap:7px}
+#gc .glh{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.06em;color:#e6d98a;font-weight:800;text-transform:uppercase;padding:0 2px}
+#gc .gcnt{margin-left:auto;background:#e6c200;color:#2a2000;border-radius:9px;padding:1px 8px;letter-spacing:0}
+#gc .gll{display:flex;flex-direction:column;gap:7px;max-height:290px;overflow:auto;padding-right:2px}
+#gc .glr{border:1px solid #4a4638;border-radius:9px;background:rgba(0,0,0,.3);padding:6px 8px;display:flex;flex-direction:column;gap:5px;flex:none}
+#gc .glr.new{border-color:#e6c200;background:rgba(230,194,0,.1);box-shadow:0 0 10px -2px rgba(230,194,0,.55)}
+#gc .glt{display:flex;align-items:center;gap:7px;font-weight:700}#gc .glt img{width:20px}
+#gc .gld{margin-left:auto;color:#cfcfc8;font-weight:600;font-size:12px}
+#gc .gls{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+#gc .gls div{display:flex;align-items:center;gap:5px;font-weight:700;font-variant-numeric:tabular-nums;font-size:13px}
+#gc .gls img{height:18px}
+#gc .gnote{font-size:11px;color:var(--mu);padding:0 2px}
 </style></head><body>
 <nav id="tabs"><div id="tl"></div><div id="tools"><button id="gb">GitHub sync</button><button id="bk">Záloha</button></div></nav>
 <div id="app">
@@ -478,13 +490,13 @@ let CNT={};try{CNT=JSON.parse(localStorage.getItem("cotw-counters-v1")||"{}")||{
 const saveC=()=>{try{localStorage.setItem("cotw-counters-v1",JSON.stringify(CNT))}catch(e){}sched()};
 let gcOpen=false;
 const cm=()=>CNT[cur]||(CNT[cur]={sel:"",s:{}});
-const cs=n=>{const m=cm();return m.s[n]||(m.s[n]={k:0,d:0,r:0,s:0,g:0,l:0,h:[]})};
+const cs=n=>{const m=cm(),c=m.s[n]||(m.s[n]={k:0,d:0,r:0,s:0,g:0,l:0,h:[],log:[]});if(!c.log)c.log=[];return c};
 function curSp(){const m=cm(),L=ANI[cur]||[];if(!m.sel||!L.some(r=>r[0]===m.sel))m.sel=(L.find(r=>r[2])||L[0]||[""])[0];return m.sel}
 function gcOp(op){const c=cs(curSp()),dn=v=>Math.max(0,v);
  if(op==="k+"){c.k++;c.l++}
  else if(op==="k-"){if(c.k>0){c.k--;c.l=dn(c.l-1)}}
- else if(op==="g+"){c.h.push(c.l);c.g++;c.k++;c.l=0}
- else if(op==="g-"){if(c.g>0){c.g--;c.k=dn(c.k-1);c.l=c.h.length?c.h.pop():c.l}}
+ else if(op==="g+"){c.g++;c.log.unshift({n:c.g,t:Date.now(),k:c.k,d:c.d,r:c.r,s:c.s,l:c.l});c.k=c.d=c.r=c.s=c.l=0}
+ else if(op==="g-"){if(c.g>0){c.g--;const w=c.log.shift();if(w){c.k+=w.k;c.d+=w.d;c.r+=w.r;c.s+=w.s;c.l+=w.l}}}
  else{const f=op[0];if(op[1]==="+"){c[f]++;c.k++;c.l++}else if(c[f]>0){c[f]--;c.k=dn(c.k-1);c.l=dn(c.l-1)}}
  saveC();renderCounter()}
 function gcEdit(el){const f=el.dataset.ed,c=cs(curSp()),inp=document.createElement("input");
@@ -493,7 +505,6 @@ function gcEdit(el){const f=el.dataset.ed,c=cs(curSp()),inp=document.createEleme
   if(ok){const v=Math.max(0,Math.floor(+inp.value)||0),dl=v-c[f];c[f]=v;
    if(f==="d"||f==="r"||f==="s"){c.k=Math.max(0,c.k+dl);c.l=Math.max(0,c.l+dl)}
    else if(f==="k")c.l=Math.max(0,c.l+dl);
-   else if(f==="g")c.h=c.h.slice(0,v);
    saveC()}
   renderCounter()};
  inp.onblur=()=>done(true);inp.onkeydown=e=>{if(e.key==="Enter")done(true);else if(e.key==="Escape")done(false)}}
@@ -504,12 +515,15 @@ function renderCounter(){
  const tip=t=>`<span class="i" tabindex="0">i<span class="tip">${t}</span></span>`;
  const mc=(ic,t,f,col)=>`<div class="mc"><div class="gic">${ic}</div><div class="t">${t}</div><div class="v2" style="color:${col}" data-ed="${f}">${c[f]}</div><div class="r"><div class="gcb pm sm" data-op="${f}-">−</div><div class="gcb or pm sm" data-op="${f}+">+</div></div></div>`;
  const list=gcOpen?`<div class="gcl">${L.map(r=>`<div class="gli ${r[0]===n?"s":""}" data-sp="${esc(r[0])}"><span class="sqq" style="background:${COLOR(r[0])}"></span>${r[2]?`<img src="${GO}" alt="">`:'<span class="nogo"></span>'}${esc(r[0])}<span class="k">${(m.s[r[0]]||{k:0}).k}</span></div>`).join("")}</div>`:"";
+ const fd=ms=>{const x=new Date(ms);return x.getDate()+". "+(x.getMonth()+1)+". "+x.getFullYear()},fn=v=>Number(v).toLocaleString("sk-SK"),st=GC_STAR.replace('width="34" height="34"','width="18" height="18"');
+ const logRows=c.log.map((r,i)=>`<div class="glr${i===0?" new":""}"><div class="glt"><img src="${GO}" alt="">Great One #${r.n}<span class="gld">${fd(r.t)}</span></div><div class="gls"><div>${GC_KILL.replace('width="22" height="22"','width="18" height="18"')}${fn(r.k)}</div><div><img src="${GC_DIA}" alt="">${fn(r.d)}</div><div>${st}${fn(r.r)}</div><div><img src="${GC_SUP}" alt="">${fn(r.s)}</div></div></div>`).join("");
+ const logHtml=`<div class="glog"><div class="glh">Evidencia Great One<span class="gcnt">${c.log.length}</span></div>${c.log.length?`<div class="gll">${logRows}</div>`:'<div class="gnote">Zatiaľ žiadny záznam. Po kliknutí na + GO sa tu zapíše stav čítadiel.</div>'}</div>`;
  $("gc").innerHTML=`<div class="gcw"><div class="tag">GREAT ONE COUNTER</div><div class="gcbx">
  <div class="gsel"><div class="emb"><img src="${GO}" alt=""></div><div class="sn"><b>${esc(n)}</b><span>${row&&row[2]?`<img src="${GO}" alt="">`:""}<span class="gc"><span class="gcnum" data-ed="g">${c.g}</span> Great Ones</span></span></div><div class="gcb gdd" data-op="list">Druh ▾</div></div>${list}
  <div class="gbig"><div class="gtop"><div class="glb">${GC_KILL}Kills${tip("Počet zabitých zvierat tohto druhu. Číslo sa dá prepísať kliknutím naň. Pole „Počet dnes“ s malým plusom pripočíta viac kills naraz.")}</div><div class="gnum" data-ed="k">${c.k}</div><div class="gstp"><div class="gcb or pm" data-op="k+">+</div><div class="gcb pm sm" data-op="k-">−</div></div></div><div class="gadd"><div class="gin"><input type="number" min="1" inputmode="numeric" id="gadd" class="gaddin" placeholder="Počet dnes" aria-label="Počet kills dnes"><small>kills</small></div><div class="gcb or gaddb" data-op="addn">+</div></div></div>
  <div class="gmini">${mc(`<img src="${GC_DIA}" alt="">`,"Diamond","d","#9fe9ff")}${mc(GC_STAR,"Rare","r","#c88bff")}${mc(`<img src="${GC_SUP}" alt="">`,"Super rare","s","#be6bff")}</div>
- <div class="gogo"><img src="${GO}" alt=""><div class="t">Great One${tip("Plus pridá Great One a jeden Kill a vynuluje „Od posledného Great One“. Malé mínus to vráti späť.")}</div><div class="gb"><div class="gcb gold gbp" data-op="g+">+</div><div class="gbm" data-op="g-">−</div></div></div>
- <div class="glast"><div class="glb">Od posledného Great One${tip("Počet kills od posledného Great One. Číslo sa dá prepísať kliknutím naň.")}</div><span class="gnum2" data-ed="l">${c.l}</span></div>
+ <div class="gogo"><img src="${GO}" alt=""><div class="t">Great One${tip("Plus zapíše Great One do evidencie so stavom čítadiel (dátum, Kills, Diamond, Rare, Super rare) a potom všetky čítadlá vynuluje. Malé mínus zruší najnovší záznam a vráti čítadlá o krok späť.")}</div><div class="gb"><div class="gcb gold gbp" data-op="g+">+</div><div class="gbm" data-op="g-">−</div></div></div>
+ <div class="glast"><div class="glb">Od posledného Great One${tip("Počet kills od posledného Great One. Číslo sa dá prepísať kliknutím naň.")}</div><span class="gnum2" data-ed="l">${c.l}</span></div>${logHtml}
  </div></div>`;if(keep)$("gadd").value=keep}
 function gcAdd(){const inp=$("gadd"),v=Math.floor(+inp.value);
  if(!(v>0)){inp.classList.remove("bad");void inp.offsetWidth;inp.classList.add("bad");inp.focus();return}
