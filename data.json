@@ -33,9 +33,9 @@
     "animals": [
      {
       "sp": "Red Deer",
-      "grade": "9",
+      "grade": "8",
       "rating": "",
-      "shot": true
+      "shot": false
      },
      {
       "sp": "Red Deer",
