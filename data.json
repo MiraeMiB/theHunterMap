@@ -23,10 +23,10 @@
      },
      {
       "sp": "Red Deer",
-      "grade": "7",
-      "rating": "",
+      "grade": "3",
+      "rating": "87",
       "solo": false,
-      "shot": true
+      "shot": false
      }
     ],
     "type": "diamant"
