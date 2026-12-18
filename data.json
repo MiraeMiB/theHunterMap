@@ -2617,8 +2617,8 @@
     "animals": [
      {
       "sp": "Red Deer",
-      "grade": "",
-      "rating": "",
+      "grade": "6",
+      "rating": "212",
       "solo": false,
       "shot": false
      }
