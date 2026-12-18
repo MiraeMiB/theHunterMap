@@ -2623,23 +2623,6 @@
       "shot": false
      }
     ]
-   },
-   {
-    "id": "1797636016396",
-    "x": 0.16331345679878911,
-    "y": 0.5704356933605924,
-    "type": "otaznik",
-    "title": "Nové stádo",
-    "note": "",
-    "animals": [
-     {
-      "sp": "Red Deer",
-      "grade": "7",
-      "rating": "",
-      "solo": true,
-      "shot": false
-     }
-    ]
    }
   ],
   "layton": [],
