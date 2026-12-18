@@ -488,7 +488,7 @@
       "grade": "7",
       "rating": "207",
       "solo": true,
-      "shot": false
+      "shot": true
      }
     ]
    },
