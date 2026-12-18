@@ -1684,7 +1684,8 @@
       "sp": "Red Deer",
       "grade": "7",
       "rating": "188",
-      "solo": true
+      "solo": true,
+      "shot": true
      }
     ]
    },
