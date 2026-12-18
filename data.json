@@ -986,14 +986,14 @@
       "grade": "5",
       "rating": "153",
       "solo": false,
-      "shot": false
+      "shot": true
      },
      {
       "sp": "Red Deer",
       "grade": "5",
       "rating": "143",
       "solo": false,
-      "shot": false
+      "shot": true
      }
     ]
    },
@@ -1050,14 +1050,14 @@
       "grade": "5",
       "rating": "142",
       "solo": false,
-      "shot": false
+      "shot": true
      },
      {
       "sp": "Red Deer",
       "grade": "5",
       "rating": "133",
       "solo": false,
-      "shot": false
+      "shot": true
      }
     ]
    },
