@@ -2675,6 +2675,23 @@
       "shot": false
      }
     ]
+   },
+   {
+    "id": "1797695232520",
+    "x": 0.2248139328227571,
+    "y": 0.264300492269618,
+    "type": "stado",
+    "title": "Nové stádo",
+    "note": "",
+    "animals": [
+     {
+      "sp": "Roe Deer",
+      "grade": "",
+      "rating": "",
+      "solo": false,
+      "shot": false
+     }
+    ]
    }
   ],
   "layton": [],
