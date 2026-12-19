@@ -2346,7 +2346,7 @@
       "grade": "7",
       "rating": "221",
       "solo": true,
-      "shot": false
+      "shot": true
      }
     ]
    },
