@@ -2689,10 +2689,10 @@
     "note": "",
     "animals": [
      {
-      "sp": "Roe Deer",
-      "grade": "",
-      "rating": "",
-      "solo": false,
+      "sp": "Red Deer",
+      "grade": "7",
+      "rating": "212",
+      "solo": true,
       "shot": false
      }
     ]
