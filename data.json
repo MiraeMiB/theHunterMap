@@ -151,15 +151,9 @@
     "animals": [
      {
       "sp": "Red Deer",
-      "grade": "6",
+      "grade": "3",
       "rating": "",
-      "shot": true
-     },
-     {
-      "sp": "Red Deer",
-      "grade": "5",
-      "rating": "",
-      "shot": true
+      "shot": false
      }
     ],
     "type": "diamant"
